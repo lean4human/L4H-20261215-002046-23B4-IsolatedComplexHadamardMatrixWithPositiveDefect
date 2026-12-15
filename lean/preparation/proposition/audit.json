@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 0 纳入阶数 1。阶数无上界。",
+      "clause": "positive-order",
+      "conclusion": "任一正整数阶都在题域内，阶数与矩阵由同一个存在式选择。",
+      "definitions": "d = n + 1 为正阶。反过来设 n = d − 1。Fin d 的指标 0 至 d−1 对应原文 1 至 d 的指标平移。",
+      "dependencies": "自然数后继、有限指标和复数矩阵的函数表示。",
+      "hypotheses": "d ≥ 1。阶数及条目相位没有额外限制。",
+      "nonvacuity": "每个 d ≥ 1 都有去相位 Fourier 矩阵，其条目为 exp(2π i jk/d)，不同行由有限几何和正交。",
+      "quantifiers": "先取一个自然数 n，再取一个以 Fin (n + 1) 同时索引行和列的复矩阵 H。",
+      "scope_and_credit": "逐字片段为 README 第 5 行与 Target 第 31 行。附录 B 在任意阶 d 下给出定义及问句。https://arxiv.org/pdf/2410.23997v2#page=102 https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/lean/targets/proposition/Target.lean#L30-L34",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首行首列的条目为 1，自动满足此式。零条目无法满足此式。",
+      "clause": "unit-modulus",
+      "conclusion": "每个条目在复单位圆上。H 除以 √d 恢复论文的归一化。",
+      "definitions": "Complex.normSq z = |z|²。复模非负，故平方模为 1 等价于模为 1。",
+      "dependencies": "复平方模与正阶 d 的正平方根。",
+      "hypotheses": "酉归一化 U 的每项模为 1/√d，冻结题面取 H = √d U。",
+      "nonvacuity": "实数 1、−1 及任意复单位相位都满足条目条件，四阶相位族实现了这些取值。",
+      "quantifiers": "对每个行列指标 i、j 都要求平方模为 1。",
+      "scope_and_credit": "逐字片段为 README 第 13 行与 Target 第 5 行。附录 B 对去相位矩阵使用 1/√d 的归一化。https://arxiv.org/pdf/2410.23997v2#page=102 https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/lean/targets/proposition/Target.lean#L3-L10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对角给每行的平方范数 d，非对角给两个顺序的行对之间的正交。d = 1 时只剩对角。",
+      "clause": "row-orthogonality",
+      "conclusion": "等式逐项给出 HH* = dI。除以 d 得 UU* = I，方阵 U 可逆且 U* = U⁻¹。",
+      "definitions": "(HH*)ᵢⱼ = Σₖ Hᵢₖ conj(Hⱼₖ)。复数 star 是共轭，分支中的 (n : ℂ) + 1 表示复数 d。",
+      "dependencies": "复共轭、有限和、对角分支及方阵可逆性。",
+      "hypotheses": "H 为 d 阶方阵。原文 U 为酉矩阵。",
+      "nonvacuity": "二阶去相位矩阵的两行 (1,1) 与 (1,−1) 内积为零，每行平方范数为 2。",
+      "quantifiers": "对所有行指标 i、j 求和，k 遍历 Fin (n + 1) 的全部列指标。",
+      "scope_and_credit": "逐字片段为 README 第 13 行与 Target 第 6 至 8 行。U 的归一化与附录 B 使用的酉条件相容。https://arxiv.org/pdf/2410.23997v2#page=102 https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/lean/targets/proposition/Target.lean#L5-L8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两项条件都包含角项 H₀₀。d = 1 时它们固定同一个条目。",
+      "clause": "dephasing",
+      "conclusion": "每个行列相位轨道只有一个去相位代表。若两个去相位矩阵相差行相位 aᵢ 和列相位 bⱼ，首行首列固定迫使所有乘积 aᵢbⱼ = 1。",
+      "definitions": "令 N(G)ᵢⱼ = Gᵢⱼ conj(Gᵢ₀) conj(G₀ⱼ) G₀₀。G 的单位模使 N(G) 的首行首列全为 1。",
+      "dependencies": "单位模使共轭等于逆相位。有限乘积给出连续的去相位映射。",
+      "hypotheses": "行列相位作用保持单位模与行正交。原文的酉归一化对应首行首列全为 1/√d。",
+      "nonvacuity": "上式把任一阶的 Hadamard 矩阵去相位，Fourier 矩阵本身已有首行首列全一。",
+      "quantifiers": "首行对全部 j 取值，首列对全部 i 取值。",
+      "scope_and_credit": "逐字片段为 README 第 13 行与 Target 第 9 至 10 行。相位操作及等价关系见 Definition B.1。https://arxiv.org/pdf/2410.23997v2#page=102 https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/lean/targets/proposition/Target.lean#L9-L10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "反向行对的和等于上三角对应和的负共轭。对角差恒为零。d = 1 时核心为空且首项已固定为零。",
+      "clause": "real-defect-equations",
+      "conclusion": "每个复等式等价于实部和虚部同时为零，配合首行首列固定得到原文的有限维实线性解空间。",
+      "definitions": "令 H(t)ᵢₖ = Hᵢₖ exp(i t Rᵢₖ)。在 t = 0 对 (H(t)H(t)*)ᵢⱼ 求导得 i Σₖ Hᵢₖ conj(Hⱼₖ)(Rᵢₖ − Rⱼₖ)。除去非零因子 i 就是式 (B.3)。",
+      "dependencies": "复共轭、实数嵌入、有限求和、相位微分及实线性代数。",
+      "hypotheses": "R 取实数，进入复等式时作标准嵌入。用 U = H/√d 替换 H 会使每个线性等式的左侧除以 d，故零解集相同。",
+      "nonvacuity": "每个 H 都有零解。对综述式 (7.1) 的 S₆，用 1 和 ω 拆分 15 个复等式，采用 ω² = −1−ω，精确有理数消元给出 30 条实方程中 25 个核心未知量的系数秩为 25。https://arxiv.org/pdf/2410.23997v2#page=51",
+      "quantifiers": "对第 14 行的同阶实矩阵 R，首行首列逐项设为零。对每组 i < j 写一个复等式，求和覆盖全部列。",
+      "scope_and_credit": "逐字片段为 README 第 15 至 16 行与 Target 第 16 至 20 行。定义和方程见 Definition B.3 与式 (B.3)，缺陷概念归于综述所引的 Tadej 与 Życzkowski。https://arxiv.org/pdf/2410.23997v2#page=102 https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/lean/targets/proposition/Target.lean#L12-L20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d = 1 没有核心。d = 2 的唯一去相位矩阵右下条目为 −1，其行对方程迫使唯一核心变量为零。",
+      "clause": "positive-defect",
+      "conclusion": "Target 等价地表达 def(H) > 0。其否定意味着解空间只有零向量，亦即缺陷为零。",
+      "definitions": "有限维实解空间的维数为正等价于含有非零向量。函数矩阵非零等价于至少一个条目非零。",
+      "dependencies": "有限维实向量空间的维数、函数外延性与行正交恒等式。",
+      "hypotheses": "首行首列和线性约束与非零条件共享 R，因此非零条目只能出现在核心。",
+      "nonvacuity": "取四阶矩阵的四行为 (1,1,1,1)、(1,z,−1,−z)、(1,−1,1,−1)、(1,−z,−1,z)，令 z = exp(it)。各行两两正交，各项模为 1。在 t = 0 求相位导数，第二、四行和第二、四列交叉处为 1，其余为 0，得到非零解。",
+      "quantifiers": "对选定 H，先要求存在 R，再要求存在 i、j 使 R i j ≠ 0。同一 R 满足全部线性约束。",
+      "scope_and_credit": "逐字片段为 README 第 17 行与 Target 第 14 至 15 行。综述在 Definition B.3 后使用 non-zero defect 表述同一条件。https://arxiv.org/pdf/2410.23997v2#page=102 https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/lean/targets/proposition/Target.lean#L12-L20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ε 严格为正，等距边界可在开邻域外。换成单位模归一化时平方距离乘以 d，保留某个正 ε 的存在性。",
+      "clause": "local-isolation",
+      "conclusion": "若邻域内的矩阵均与 H 等价，缩小邻域即可排除其他有限个去相位代表。反过来，若去相位邻域内只有 H，连续去相位把足够近的任意 Hadamard 矩阵送入这一邻域，从而该矩阵与 H 等价。去相位矩阵集合由实多项式方程给出，实半代数曲线选取在非孤立点给出一条趋于该点的连续曲线，且可在小邻域内避开本等价类的其余代表。这给出综述所述的连续族。",
+      "definitions": "令 δ(H,K) = maxᵢⱼ |Kᵢⱼ−Hᵢⱼ|。逐项平方模条件等价于 δ(H,K) < √ε，给出有限维矩阵空间的通常拓扑。",
+      "dependencies": "有限指标最大值、复范数、连续去相位、有限置换、实半代数曲线选取和函数相等。",
+      "hypotheses": "论文的等价由行列置换及单位对角相位生成。每一对置换后再去相位只产生一个代表，因此同一等价类中去相位代表至多 (d!)² 个。",
+      "nonvacuity": "H 自身是每个邻域的合法 K。d = 1 时去相位固定 K = H。四阶相位族产生任意近且不同的去相位矩阵，展示非孤立情形。",
+      "quantifiers": "先为已选定的 H 取正实数 ε，再检验所有同阶 K。K 满足去相位 Hadamard 条件和全部条目的邻域不等式后，须有 K = H。",
+      "scope_and_credit": "逐字片段为 README 第 19 行与 Target 第 24 至 28 行。Definition B.1 及同页连续族讨论确立此解释，Lemma B.1 给出零缺陷的充分性。https://arxiv.org/pdf/2410.23997v2#page=102 https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/lean/targets/proposition/Target.lean#L22-L28",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阶 1 给孤立但缺陷为零的例子。四阶相位族给缺陷为正但可变形的例子。",
+      "clause": "joint-witness",
+      "conclusion": "肯定方向给出具体阶、矩阵及所需性质，否定方向对任意正阶排除该合取。Lemma B.1 已给出零缺陷推出孤立，否定式等价于所问的反向蕴含。",
+      "definitions": "目标是存在一个去相位 Hadamard 矩阵兼具正缺陷与孤立性。对此存在式取否定，等价于任意正阶的每个孤立去相位矩阵的解空间只有零解。",
+      "dependencies": "合取与存在式的否定、实有限维空间零维的刻画及前述三项定义。",
+      "hypotheses": "肯定方向中的 H 须满足去相位 Hadamard 条件、非零实解约束以及同阶局部唯一性。",
+      "nonvacuity": "去相位加孤立由 [1] 实现，去相位加正缺陷由四阶相位族实现。原句问二者能否在同一 H 上成立。",
+      "quantifiers": "对同一个 n 与同一个 H 合取三项条件。R 与 ε 各由关于 H 的谓词存在量化。邻域里的 K 取全称量词。",
+      "scope_and_credit": "逐字片段为 README 第 5 行与 Target 第 31 至 34 行。审查对象是综述作者记录的未编号存在性问句。https://arxiv.org/pdf/2410.23997v2#page=102 https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/lean/targets/proposition/Target.lean#L30-L34",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d = 1 时交换子全为零，(d−1)² 与缺陷均为零。",
+      "clause": "span-necessity",
+      "conclusion": "交换子 [Eⱼ,U*EᵢU] 都是斜 Hermitian 矩阵。迹配对在斜 Hermitian 实空间上非退化，因为非零 X 满足 −tr(X²) = tr(X*X) > 0。导数的实秩等于这些交换子的实张成维数。斜 Hermitian 空间与其乘 i 的像交为零，故该实维数等于相同生成元的复张成维数。由对角投影基及交换子的双线性，复张成就是 T。导数核的切向量形为 iUᵢⱼRᵢⱼ，R 为实数，酉条件的一阶式化为缺陷方程。每个这样的 R 唯一分解为首行首列为零的解与相位方向 aᵢ+bⱼ，其中 aᵢ = Rᵢ₀，bⱼ = R₀ⱼ−R₀₀。相位方向来自对角酉相乘，维数为 2d−1。由酉群实维数 d² 和秩零度公式，dimℂ T = d²−(2d−1)−def(H) = (d−1)²−def(H)。故张成条件等价于零缺陷，孤立且缺陷为正恰好见证张成条件的必要性失败。",
+      "definitions": "令 U = H/√d，D 为复对角代数，Eᵢ 为对角坐标投影，T 为 [D,U*DU] 中交换子的复线性张成。张成条件是 dimℂ T = (d−1)²。",
+      "dependencies": "酉群切空间、迹的循环恒等式、非退化实迹配对、复化及秩零度公式。Target 通过正缺陷表达等价的条件。",
+      "hypotheses": "U 为酉矩阵且各项非零。沿 U exp(tX) 对逐项模方映射求导，X 取斜 Hermitian 矩阵。第 (i,j) 项是 tr(Eⱼ U*Eᵢ U)，导数是 tr([Eⱼ,U*EᵢU]X)。",
+      "nonvacuity": "四阶相位族的非零解令张成维数严格小于 9，其局部变形也给出非孤立性。该例检验维数关系的严格分支。",
+      "quantifiers": "对任意 d 和 H 建立交换子空间与缺陷的维数关系，再在必要性失败的表述中对 d 和 H 取存在量词。",
+      "scope_and_credit": "逐字片段为 README 第 5 行与 Target 第 31 至 34 行。README 第 21 行列出张成条件的维数要求。附录 B 将张成条件归于 Remus Nicoară。https://arxiv.org/pdf/2410.23997v2#page=102 https://arxiv.org/abs/math/0404301 https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/lean/targets/proposition/Target.lean#L30-L34",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "695b66e057182a4974440f45e459392de16a4b12dcf3a134012046ca34a5f79d",
+  "repository": "lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect",
+  "reviewer_operation": "site-review-MbwGYzCnBvTRvvI40eNdE13DT1jAqlnycirbRIQHPYI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect 的冻结审查上下文与 HTTP 200 回执正文相等。已发布修订为 1，审核状态为 awaiting_review。冻结 README 第 1、5、9、13 至 21 行的标题、题面、出处与定义与管理详情及英文登记逐字相符。发布件的中英文题面和定义与登记一致。冻结 Target 共 1196 字节，与实施件、发布件及登记的 leanStatement 解码值逐字节相同，含末尾换行。重算 SHA-256 为 dd9eed25e6bdef77fb5673dedf8b03140c47bde411838fac301dbd216c1e6d33。https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/README.md https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/lean/targets/proposition/Target.lean\n\n固定 PDF 的 SHA-256 重算为 a655fecb11ebf5be1293ae6cf264942ad060acf252b7ca79c6ef95971e1df620，与来源清单一致。首页署名 Daniel McNulty 和 Stefan Weigert，标明 arXiv 第二版日期为 2026 年 3 月 26 日。附录 B 第 102 页 Lemma B.1 之后的段落写道 “It is presently unknown if isolation is equivalent to the span condition or if there exist matrices with non-zero defect that are not part of any family.” Definition B.1、B.3 与式 (B.3) 确定等价关系、缺陷及一阶方程。缺陷是有限维实空间的维数，故原句的 non-zero defect 等价于正缺陷。该段覆盖全部正整数阶，张成条件与存在性问句的等价见逐条审计。https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=102\n\n综述作者记录开放问题。参考文献 299 的 Nicoară 提供张成条件，参考文献 361 的 Tadej 与 Życzkowski 提供缺陷及零缺陷判据背景。综述第 92、94 页的书目与登记中的作者、题名和年份相符。登记的出处角色为 open-as-of，日期为 2026 年 3 月 26 日。两项早期文献的原页未随交接材料提供，历史首提者与该日期以后的解答状态仍待独立原文确认。本次静态核对实施声明，固定材料未载证明冻结存在式或其否定的完整团队解答。https://arxiv.org/pdf/2410.23997v2#page=102 https://arxiv.org/pdf/2410.23997v2#page=92 https://arxiv.org/pdf/2410.23997v2#page=94 https://arxiv.org/abs/math/0404301 https://arxiv.org/abs/quant-ph/0512154\n\n已用 remark3Item2 的 request.json、response.json、after.json 和 disclosure.json 核对实际接受的格式。响应、提交后状态与披露查询均为 HTTP 200，后续状态为 submitted，披露 outcome 为 accepted。去除 agentDisclosure 后按键排序并紧凑序列化，重算请求 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2。同法重算响应正文 SHA-256 为 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6。两项分别与披露摘要一致。本件沿用上述字段与类型、双语纯文字 reading、逐字证据对、逐条数学审计以及 supported 和 matches 枚举。",
+  "source_digest": "899de2576e3344b8957c42ae2bd83813585a470d22021adf4ddbd677fc0e7c5f",
+  "target_id": "proposition"
+}

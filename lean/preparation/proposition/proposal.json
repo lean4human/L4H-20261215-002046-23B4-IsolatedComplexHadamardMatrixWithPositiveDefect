@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "some positive order",
+      "id": "positive-order",
+      "lean_fragment": "∃ (n : ℕ) (H : Fin (n + 1) → Fin (n + 1) → ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|H_{ij}|=1$",
+      "id": "unit-modulus",
+      "lean_fragment": "(∀ i j, Complex.normSq (H i j) = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$HH^*=dI_d$",
+      "id": "row-orthogonality",
+      "lean_fragment": "(∀ i j,\n    Finset.univ.sum (fun k : Fin (n + 1) => H i k * star (H j k)) =\n      (if i = j then (n : ℂ) + 1 else 0)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$H_{0j}=H_{i0}=1$",
+      "id": "dephasing",
+      "lean_fragment": "(∀ j, H 0 j = 1) ∧\n  (∀ i, H i 0 = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The defect is the real dimension of the space of matrices $R\\in\\mathbb R^{d\\times d}$ satisfying $R_{0j}=R_{i0}=0$ for every $i,j$ and\n$$\\sum_{\\ell=0}^{d-1}H_{i\\ell}\\overline{H_{j\\ell}}\\,(R_{i\\ell}-R_{j\\ell})=0\\qquad(0\\le i<j<d).$$",
+      "id": "real-defect-equations",
+      "lean_fragment": "(∀ j, R 0 j = 0) ∧\n    (∀ i, R i 0 = 0) ∧\n    ∀ i j, i < j →\n      Finset.univ.sum (fun k : Fin (n + 1) =>\n        H i k * star (H j k) * ((R i k : ℂ) - (R j k : ℂ))) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus positive defect means that this system has a nonzero solution.",
+      "id": "positive-defect",
+      "lean_fragment": "∃ R : Fin (n + 1) → Fin (n + 1) → ℝ,\n    (∃ i j, R i j ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Isolation means that some $\\varepsilon>0$ has the following property. Every dephased complex Hadamard matrix $K$ of order $d$ satisfying $|K_{ij}-H_{ij}|^2<\\varepsilon$ for every $i,j$ equals $H$.",
+      "id": "local-isolation",
+      "lean_fragment": "∃ ε : ℝ, 0 < ε ∧\n    ∀ K : Fin (n + 1) → Fin (n + 1) → ℂ,\n      isolatedHadamardIsDephased K →\n      (∀ i j, Complex.normSq (K i j - H i j) < ε) →\n      K = H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a dephased complex Hadamard matrix of some positive order that is isolated and has positive defect?",
+      "id": "joint-witness",
+      "lean_fragment": "∃ (n : ℕ) (H : Fin (n + 1) → Fin (n + 1) → ℂ),\n    isolatedHadamardIsDephased H ∧\n    isolatedHadamardHasPositiveDefect H ∧\n    isolatedHadamardIsIsolated H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a matrix exists exactly when Nicoară’s span condition fails to be necessary for isolation.",
+      "id": "span-necessity",
+      "lean_fragment": "∃ (n : ℕ) (H : Fin (n + 1) → Fin (n + 1) → ℂ),\n    isolatedHadamardIsDephased H ∧\n    isolatedHadamardHasPositiveDefect H ∧\n    isolatedHadamardIsIsolated H",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ef1ab2eabc220148acf1b4d6fa7bd1de767de808",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement asks for a dephased complex Hadamard matrix of some positive order that has both a nonzero real phase solution and a neighborhood containing only that matrix among dephased complex Hadamard matrices of the same order.",
+      "credit": "Daniel McNulty and Stefan Weigert record the open question in their review. They credit Remus Nicoară with the span condition and cite Wojciech Tadej and Karol Życzkowski for the defect and the zero defect isolation criterion.",
+      "motivation": "A dephased complex Hadamard matrix is isolated if its first order phase equations have only the zero solution. The question asks whether those equations can admit a nonzero solution even when the matrix permits no local deformation.",
+      "statement": "Does there exist a dephased complex Hadamard matrix of some positive order that is isolated and has positive defect? Such a matrix exists exactly when Nicoară’s span condition fails to be necessary for isolation. For an affirmative answer to the existence question, exhibit a matrix and establish both properties. For a negative answer, show that every isolated dephased complex Hadamard matrix has zero defect.",
+      "title": "Can an isolated complex Hadamard matrix have positive defect?"
+    },
+    "zh": {
+      "contribution": "Lean 陈述问是否存在某个正整数阶的去相位复 Hadamard 矩阵，其实相位方程有非零解，且某个邻域内同阶去相位复 Hadamard 矩阵只有它本身。",
+      "credit": "Daniel McNulty 与 Stefan Weigert 在综述中记录了这一开放问题。综述将张成条件归于 Remus Nicoară，并引用 Wojciech Tadej 与 Karol Życzkowski 的工作说明缺陷和零缺陷孤立性判据。",
+      "motivation": "去相位复 Hadamard 矩阵的一阶相位方程只有零解时，该矩阵是孤立的。这个问题问的是，一阶方程有非零解时，矩阵是否仍可能没有局部变形。",
+      "statement": "是否存在某个正整数阶的去相位复 Hadamard 矩阵，既是孤立的又具有正缺陷？这样的矩阵存在，当且仅当 Nicoară 的张成条件并非孤立性的必要条件。若存在，请给出矩阵并证明这两项性质。若不存在，请证明每个孤立的去相位复 Hadamard 矩阵的缺陷都为零。",
+      "title": "孤立复 Hadamard 矩阵的缺陷能否为正？"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect",
+  "review_scope": {
+    "boundary_cases": "n = 0 对应 d = 1，唯一去相位矩阵为 [1]，其缺陷为零。开邻域的每个条目共用一个正平方模阈值。缺陷方程的反向行对由共轭得到，对角行对为零。",
+    "correspondence": {
+      "conclusion": "同一个 H 须兼有正缺陷和局部孤立性。肯定方向给出 d、H 及两项性质的证明。否定方向对每个正整数阶的全部孤立去相位矩阵证明零缺陷。",
+      "correspondence": "Target 第 3 至 10 行规定 Hadamard 与去相位条件，第 12 至 20 行给出非零实解，第 22 至 28 行给出同阶局部唯一性，第 30 至 34 行对阶和矩阵取存在量词并合取条件。d = n + 1 遍历全部正整数阶。https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/README.md#L5 https://github.com/lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect/blob/ef1ab2eabc220148acf1b4d6fa7bd1de767de808/lean/targets/proposition/Target.lean#L3-L34",
+      "definitions": "Definition B.1 规定行列置换和单位对角相位的等价关系。Definition B.3 和式 (B.3) 给出去相位实线性系统。论文采用酉归一化 U，冻结题面采用单位模 H = √d U 及从零起的指标。https://arxiv.org/pdf/2410.23997v2#page=102",
+      "hypotheses": "阶数 d 为任一正整数，H 为同阶任意复矩阵候选，须满足逐项单位模、行正交和首行首列去相位。缺陷见证 R 是同阶实矩阵。孤立性检验全部同阶去相位复 Hadamard 矩阵。",
+      "reviewer": "site-review-MbwGYzCnBvTRvvI40eNdE13DT1jAqlnycirbRIQHPYI",
+      "scope": "张成条件问句经秩零度公式与冻结存在式等价。同页对等价关系的物理解释及下一页的 Fourier 族维数问题各有独立对象。本审计采用固定综述、登记和随附实施声明。https://arxiv.org/pdf/2410.23997v2#page=102 https://arxiv.org/pdf/2410.23997v2#page=103",
+      "source_statement": "Daniel McNulty 与 Stefan Weigert 在 arXiv:2410.23997v2 附录 B 第 102 页 Lemma B.1 后一段写道 “It is presently unknown if isolation is equivalent to the span condition or if there exist matrices with non-zero defect that are not part of any family.” 印刷页与 PDF 页均为 102。该段同时给出未编号的存在性问句和张成条件表述。https://arxiv.org/pdf/2410.23997v2#page=102"
+    },
+    "dependencies": "Target 导入 Mathlib，使用自然数与有限索引、实数与复数、复共轭及平方模、有限和、函数相等。张成条件的解释使用一阶微分、迹配对和秩零度公式。邻域解释使用连续去相位、有限置换及实半代数曲线选取。",
+    "domains": "n 取所有自然数，Fin (n + 1) 索引全部行列。H、K 的条目为复数，R 的条目和 ε 为实数。R 与 ε 各可依赖 H。R 的条目在复方程中作标准嵌入。",
+    "nonvacuity": "一阶矩阵 [1] 同时满足 Hadamard 和孤立性条件。四阶 Fourier 族中的矩阵有非平凡相位变形，给出正缺陷示例。冻结问句要求两项待判性质同时发生在同一个矩阵上。",
+    "preparer": "site-publication-ef1ab2eabc220148acf1b4d6fa7bd1de767de808",
+    "reviewer": "site-review-MbwGYzCnBvTRvvI40eNdE13DT1jAqlnycirbRIQHPYI",
+    "source_sha256": "899de2576e3344b8957c42ae2bd83813585a470d22021adf4ddbd677fc0e7c5f",
+    "target_digest": "dd9eed25e6bdef77fb5673dedf8b03140c47bde411838fac301dbd216c1e6d33"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel McNulty",
+      "Stefan Weigert"
+    ],
+    "locator": "Appendix B, page one hundred and two, paragraph following the zero-defect isolation lemma.",
+    "path": "README.md",
+    "prior_credit": "The review credits Remus Nicoară with the span condition and Wojciech Tadej and Karol Życzkowski with the defect and the zero-defect isolation criterion.",
+    "revision": "ef1ab2eabc220148acf1b4d6fa7bd1de767de808",
+    "sha256": "899de2576e3344b8957c42ae2bd83813585a470d22021adf4ddbd677fc0e7c5f"
+  },
+  "source_digest": "899de2576e3344b8957c42ae2bd83813585a470d22021adf4ddbd677fc0e7c5f",
+  "sources": {
+    "README.md": {
+      "sha256": "899de2576e3344b8957c42ae2bd83813585a470d22021adf4ddbd677fc0e7c5f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef isolatedHadamardIsDephased {n : ℕ}\n    (H : Fin (n + 1) → Fin (n + 1) → ℂ) : Prop :=\n  (∀ i j, Complex.normSq (H i j) = 1) ∧\n  (∀ i j,\n    Finset.univ.sum (fun k : Fin (n + 1) => H i k * star (H j k)) =\n      (if i = j then (n : ℂ) + 1 else 0)) ∧\n  (∀ j, H 0 j = 1) ∧\n  (∀ i, H i 0 = 1)\n\ndef isolatedHadamardHasPositiveDefect {n : ℕ}\n    (H : Fin (n + 1) → Fin (n + 1) → ℂ) : Prop :=\n  ∃ R : Fin (n + 1) → Fin (n + 1) → ℝ,\n    (∃ i j, R i j ≠ 0) ∧\n    (∀ j, R 0 j = 0) ∧\n    (∀ i, R i 0 = 0) ∧\n    ∀ i j, i < j →\n      Finset.univ.sum (fun k : Fin (n + 1) =>\n        H i k * star (H j k) * ((R i k : ℂ) - (R j k : ℂ))) = 0\n\ndef isolatedHadamardIsIsolated {n : ℕ}\n    (H : Fin (n + 1) → Fin (n + 1) → ℂ) : Prop :=\n  ∃ ε : ℝ, 0 < ε ∧\n    ∀ K : Fin (n + 1) → Fin (n + 1) → ℂ,\n      isolatedHadamardIsDephased K →\n      (∀ i j, Complex.normSq (K i j - H i j) < ε) →\n      K = H\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (H : Fin (n + 1) → Fin (n + 1) → ℂ),\n    isolatedHadamardIsDephased H ∧\n    isolatedHadamardHasPositiveDefect H ∧\n    isolatedHadamardIsIsolated H\n",
+    "state": "preparing",
+    "target_digest": "dd9eed25e6bdef77fb5673dedf8b03140c47bde411838fac301dbd216c1e6d33"
+  },
+  "target_id": "proposition"
+}
