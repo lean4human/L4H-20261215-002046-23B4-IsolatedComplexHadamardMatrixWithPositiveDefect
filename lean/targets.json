@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-002046-23B4-IsolatedComplexHadamardMatrixWithPositiveDefect",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "dd9eed25e6bdef77fb5673dedf8b03140c47bde411838fac301dbd216c1e6d33",
+      "source": {
+        "revision": "ef1ab2eabc220148acf1b4d6fa7bd1de767de808",
+        "path": "README.md",
+        "sha256": "899de2576e3344b8957c42ae2bd83813585a470d22021adf4ddbd677fc0e7c5f",
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Appendix B, page one hundred and two, paragraph following the zero-defect isolation lemma.",
+        "prior_credit": "The review credits Remus Nicoară with the span condition and Wojciech Tadej and Karol Życzkowski with the defect and the zero-defect isolation criterion."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a dephased complex Hadamard matrix of some positive order that is isolated and has positive defect? Such a matrix exists exactly when Nicoară’s span condition fails to be necessary for isolation. For an affirmative answer to the existence question, exhibit a matrix and establish both properties. For a negative answer, show that every isolated dephased complex Hadamard matrix has zero defect.",
+          "title": "Can an isolated complex Hadamard matrix have positive defect?",
+          "value": "Determines whether the first-order phase equations characterize isolation for dephased complex Hadamard matrices."
+        },
+        "zh": {
+          "statement": "是否存在某个正整数阶的去相位复 Hadamard 矩阵，既是孤立的又具有正缺陷？这样的矩阵存在，当且仅当 Nicoară 的张成条件并非孤立性的必要条件。若存在，请给出矩阵并证明这两项性质。若不存在，请证明每个孤立的去相位复 Hadamard 矩阵的缺陷都为零。",
+          "title": "孤立复 Hadamard 矩阵的缺陷能否为正？",
+          "value": "确定一阶相位方程能否刻画去相位复 Hadamard 矩阵的孤立性。"
+        }
+      }
+    }
+  }
 }
